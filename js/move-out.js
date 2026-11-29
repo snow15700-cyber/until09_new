@@ -40,19 +40,47 @@ function moveOutLink() {
     const code = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     return smashTarget() + '/?cm_move=' + code;
 }
-function openMoveOut() {
+// 이사 창 (index.html #moveOutModal) — ① 들어올 때마다 '09시가 이사했어요!' → ② 이삿짐 확인(09시 닉네임 → 탁구 닉네임) → 수락하고 이사 가기
+//  · 이사하러 간 적 있는 기기(localStorage racingMovedOut)는 ①을 '이미 이사했어요'로
+const MOVED_KEY = 'racingMovedOut';
+const movedOnce = () => { try { return !!localStorage.getItem(MOVED_KEY); } catch (e) { return false; } };
+const escMv = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function moveOutStep(n) {
+    document.getElementById('moveOutIntro').classList.toggle('hidden', n !== 1);
+    document.getElementById('moveOutInfo').classList.toggle('hidden', n !== 2);
+    if (n === 2) fillMoveOutInfo();
+}
+function fillMoveOutInfo() {
     const d = moveOutData();
-    const carN = d.cars.filter(c => c !== 'roadster').length, petN = d.pets.filter(p => p !== 'corgi').length;
     const names = { morning: '출근길', evening: '퇴근길', night: '소풍길' };
-    const parts = [`🚗 차 ${d.cars.length}대`, `🐾 반려동물 ${d.pets.length}마리`];
-    if (d.cr > 0) parts.push(`💰 크레딧 ${d.cr.toLocaleString()} → 탁구 코인 약 ${Math.min(Math.floor(d.cr / 2), 1000).toLocaleString()}`);
-    if (d.clears.length) parts.push('🏁 클리어 ' + d.clears.map(k => names[k]).join('·'));
-    document.getElementById('moveOutList').innerHTML = '옮길 것: ' + parts.join(' · ')
-        + (carN || petN || d.clears.length ? '' : '<br><span class="text-xs text-gray-400">(아직 모은 게 적어도 랭킹·명예의 전당 기록은 이어져요)</span>');
+    document.getElementById('moveOldNick').innerHTML = d.n ? escMv(d.n) + (d.t ? `<small class="text-gray-400 font-normal">#${escMv(d.t)}</small>` : '') : '<span class="text-gray-400">(닉네임 없음)</span>';
+    const rows = [
+        d.cr > 0 ? `💰 크레딧 ${d.cr.toLocaleString()} → <b class="text-yellow-300">🪙 탁구 코인 약 ${Math.min(Math.floor(d.cr / 2), 1000).toLocaleString()}</b>` : '',
+        `🚗 차 <b>${d.cars.length}대</b> · 🐾 반려동물 <b>${d.pets.length}마리</b>`,
+        d.clears.length ? '🏁 클리어 ' + d.clears.map(k => names[k]).join('·') : '',
+        '⏱️ 최고 기록·무한 기록·반려동물 이름·입양 조건 기록',
+        '🏆 TOP 10·명예의 전당 기록도 탁구 닉네임으로 이어져요'
+    ].filter(Boolean);
+    document.getElementById('moveOutList').innerHTML = rows.join('<br>');
+}
+function openMoveOut(details) {
+    const moved = movedOnce();
+    document.getElementById('moveIntroTitle').textContent = moved ? '이미 이사했어요!' : '09시가 이사했어요!';
+    document.getElementById('moveIntroBody').innerHTML = moved
+        ? '이제 <b class="text-yellow-300">"준비하시고, 스매시!"</b> 광장의 <b>🚗 주차장</b>에서 달려요.<br>그 뒤에 여기서 더 놀았다면, 같은 탁구 계정으로 <b>새 기록을 다시 합칠</b> 수 있어요.'
+        : '이제 <b class="text-yellow-300">"준비하시고, 스매시!"</b> 광장의 <b>🚗 주차장</b>에서 달려요.<br>여기서 모은 <b>크레딧(→ 탁구 코인)·차·반려동물·기록</b>을 그대로 싸들고 이사 가세요!';
+    document.getElementById('moveIntroGo').textContent = moved ? '📦 새 기록 다시 합치기' : '📦 코인과 데이터 싸들고 이사하기';
+    document.getElementById('moveIntroPlaza').classList.toggle('hidden', !moved);
+    document.getElementById('moveIntroPlaza').href = smashTarget() + '/';
+    moveOutStep(details ? 2 : 1);
     document.getElementById('moveOutModal').classList.remove('hidden');
 }
 function closeMoveOut() { document.getElementById('moveOutModal').classList.add('hidden'); }
 function goMoveOut() {
     if (!userData.deviceId) { showToast('저장 데이터가 없어요'); return; }
+    try { localStorage.setItem(MOVED_KEY, String(Date.now())); } catch (e) {}
     location.href = moveOutLink();
 }
+
+// 들어올 때마다 (17-gacha.js 시작 다음 · 옛 패치노트·첫 방문 선물 창 대신)
+openMoveOut();

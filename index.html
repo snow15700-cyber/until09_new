@@ -122,7 +122,7 @@
             <button type="button" id="newsBtn" onclick="openUpdates()" class="lb-pill lb-news" aria-label="업데이트 소식"><svg class="ic big" aria-hidden="true"><use href="#i-scroll-text"/></svg><i class="lb-newtag">NEW</i></button>
             <button type="button" onclick="openRanking()" class="lb-pill lb-rank" aria-label="랭킹"><svg class="ic big" aria-hidden="true"><use href="#i-trophy"/></svg></button>
         </div>
-        <div class="lb-logo"><span id="lobbyTitle">09시까지 출근하세요</span><small id="lobbyWho">출근길 · 김부장이 기다려요</small><small id="lobbyPetTime" class="lb-pettime"></small><a href="https://ready-smash.vercel.app" target="_blank" rel="noopener noreferrer" class="lb-ext">"준비하시고, 스매시!" 플레이 <span aria-hidden="true">↗</span></a><button type="button" class="lb-ext lb-move" onclick="openMoveOut()">📦 이사하기 · 탁구 광장으로</button></div>
+        <div class="lb-logo"><span id="lobbyTitle">09시까지 출근하세요</span><small id="lobbyWho">출근길 · 김부장이 기다려요</small><small id="lobbyPetTime" class="lb-pettime"></small><a href="https://ready-smash.vercel.app" target="_blank" rel="noopener noreferrer" class="lb-ext">"준비하시고, 스매시!" 플레이 <span aria-hidden="true">↗</span></a><button type="button" class="lb-move" onclick="openMoveOut(true)">📦 코인과 데이터 싸들고 이사하기</button></div>
         <div class="lb-fade" id="lobbyFade"></div>
         <div class="lb-sheet open" id="lobbySheet">
             <button type="button" class="lb-handle" id="lobbyHandle" onclick="toggleLobbySheet()" aria-label="패널 접기/펼치기" aria-expanded="true"><span></span></button>
@@ -319,16 +319,30 @@
     </div>
 
     <!-- 📦 이사하기: 이 브라우저의 차·반려동물·기록을 '준비하시고, 스매시!' 탁구 계정으로 (js/move-out.js) -->
-    <div id="moveOutModal" class="hidden absolute inset-0 bg-black bg-opacity-80 flex items-center justify-center px-4" style="z-index:96" onclick="if(event.target===this)closeMoveOut()">
-        <div class="w-full max-w-sm bg-gray-900 border border-yellow-500 rounded-2xl p-5 text-center">
-            <p class="text-4xl mb-2">📦</p>
-            <h2 class="text-yellow-300 text-xl font-black mb-2">09시가 이사했어요!</h2>
-            <p class="text-sm text-gray-200 leading-relaxed mb-2">이제 <b class="text-yellow-300">"준비하시고, 스매시!"</b> 광장의 <b>🚗 주차장</b>에서 달려요.<br>이 기기의 차·반려동물·기록을 탁구 계정으로 옮길 수 있어요.</p>
-            <p id="moveOutList" class="text-sm text-gray-300 leading-relaxed mb-2"></p>
-            <p class="text-xs text-red-400 leading-relaxed mb-3">⚠️ 이 기기 데이터는 탁구 계정 하나에만 들어가요 (다른 계정으로는 못 옮겨요).<br>더 놀았으면 같은 계정으로 다시 옮기면 새 기록까지 합쳐져요.<br>💰 크레딧은 <b>반값</b>으로 탁구 코인이 돼요 (탁구 계정 하나에 1000코인까지).</p>
+    <div id="moveOutModal" class="hidden absolute inset-0 bg-black bg-opacity-85 flex items-center justify-center px-4" style="z-index:97">
+        <!-- ① 들어올 때마다: 09시가 이사했어요 -->
+        <div id="moveOutIntro" class="mv-box w-full max-w-sm bg-gray-900 border-2 border-yellow-400 rounded-2xl p-5 text-center">
+            <p class="text-5xl mb-2">📦🚚</p>
+            <h2 id="moveIntroTitle" class="text-yellow-300 text-2xl font-black mb-2">09시가 이사했어요!</h2>
+            <p id="moveIntroBody" class="text-sm text-gray-200 leading-relaxed mb-4"></p>
+            <button id="moveIntroGo" onclick="moveOutStep(2)" class="mv-big mv-wide w-full py-4 rounded-xl font-black text-lg mb-2">📦 코인과 데이터 싸들고 이사하기</button>
+            <a id="moveIntroPlaza" href="https://ready-smash.vercel.app" class="hidden block w-full py-3 rounded-xl bg-gray-700 text-white font-black text-base mb-2">🏓 탁구 광장으로 가기</a>
+            <button onclick="closeMoveOut()" class="w-full py-2 text-gray-400 text-sm font-bold">여기서 조금 더 할래요</button>
+        </div>
+        <!-- ② 안내: 09시 닉네임 → 탁구 닉네임 · 옮길 것 · 주의 -->
+        <div id="moveOutInfo" class="hidden mv-box w-full max-w-sm bg-gray-900 border-2 border-yellow-400 rounded-2xl p-5 text-center">
+            <h2 class="text-yellow-300 text-xl font-black mb-3">📦 이삿짐 확인</h2>
+            <div class="mv-who mb-3">
+                <span><i>09시 닉네임</i><b id="moveOldNick"></b></span>
+                <em>→</em>
+                <span class="mv-to"><i>준비하시고, 스매시! 닉네임</i><b>탁구에 로그인한 계정</b></span>
+            </div>
+            <p class="text-xs text-gray-400 leading-relaxed mb-3">도착하면 탁구 게임에 로그인해요. 계정이 없으면 그 자리에서 닉네임 + 숫자 4자리로 바로 만들 수 있어요.</p>
+            <p id="moveOutList" class="mv-list text-sm text-gray-200 leading-relaxed rounded-xl px-3 py-2 mb-3"></p>
+            <p class="mv-warn text-xs text-red-400 leading-relaxed mb-4">⚠️ 이 기기 데이터는 탁구 계정 <b>하나에만</b> 들어가요 (다른 계정으로는 못 옮겨요).<br>⚠️ 탁구 계정 하나에 기기 3대까지 옮길 수 있어요.<br>💰 크레딧은 <b>반값</b>으로 탁구 코인이 돼요 (계정 하나에 1000코인까지).<br>🔁 여기서 더 놀았으면 같은 계정으로 다시 옮기면 새 기록까지 합쳐져요.</p>
             <div class="flex gap-2">
-                <button onclick="closeMoveOut()" class="flex-1 py-3 rounded-xl bg-gray-700 text-white font-black text-base">닫기</button>
-                <button onclick="goMoveOut()" class="flex-1 py-3 rounded-xl bg-yellow-500 text-black font-black text-base">옮기러 가기</button>
+                <button onclick="moveOutStep(1)" class="flex-1 py-3 rounded-xl bg-gray-700 text-white font-black text-base">뒤로</button>
+                <button onclick="goMoveOut()" class="mv-big mv-two py-3 rounded-xl font-black text-base">수락하고 이사 가기</button>
             </div>
         </div>
     </div>
