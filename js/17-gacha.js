@@ -218,7 +218,8 @@ if (!userData.nickname) openNickname(true); else flushPending();
 flushPlays();   // 지난번에 못 보낸 플레이 기록
 flushRuns();                      // 지난번에 못 보낸 판 끝 기록
 flushEndless().catch(() => {});   // 지난번에 못 올린 무한모드 기록
-showNotice();   // 기존 플레이어: 업데이트 안내 (닉네임 창보다 위에 뜸)
+// 옛 패치노트·첫 방문 선물 창(showNotice)은 더 안 띄움 → 들어올 때마다 '09시가 이사했어요!' (js/move-out.js 맨 아래, 닉네임 창보다 위)
+if (typeof markPatchSeen === 'function') markPatchSeen();
 // 시네마틱 로비 시작: 코스 배경 + 내 차 + 반려동물
 applyTheme();
 refreshLobbyCar(true);
