@@ -94,7 +94,7 @@
     .lb-logo .lb-move:hover { filter: brightness(1.06); }
     .lb-logo .lb-move:active { transform: translateY(3px); box-shadow: 0 1px 0 #b45309; }
     @keyframes lbMovePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-    .mv-box { max-height: calc(100vh - 32px); overflow-y: auto; box-shadow: 0 0 40px rgba(250,204,21,0.25); }
+    .mv-box { max-height: calc(100% - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;   /* 휴대폰: 보이는 화면 안에서만 (100vh는 주소창까지 쳐서 잘림) */ box-shadow: 0 0 40px rgba(250,204,21,0.25); }
     .mv-big { background: linear-gradient(180deg, #fde047, #f59e0b); color: #1f1300; box-shadow: 0 4px 0 #b45309; }
     .mv-two { flex: 2 1 0%; }
     .mv-list { text-align: left; background: #1f2937; }
