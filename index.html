@@ -122,7 +122,7 @@
             <button type="button" id="newsBtn" onclick="openUpdates()" class="lb-pill lb-news" aria-label="업데이트 소식"><svg class="ic big" aria-hidden="true"><use href="#i-scroll-text"/></svg><i class="lb-newtag">NEW</i></button>
             <button type="button" onclick="openRanking()" class="lb-pill lb-rank" aria-label="랭킹"><svg class="ic big" aria-hidden="true"><use href="#i-trophy"/></svg></button>
         </div>
-        <div class="lb-logo"><span id="lobbyTitle">09시까지 출근하세요</span><small id="lobbyWho">출근길 · 김부장이 기다려요</small><small id="lobbyPetTime" class="lb-pettime"></small><a href="https://ready-smash.vercel.app" target="_blank" rel="noopener noreferrer" class="lb-ext">"준비하시고, 스매시!" 플레이 <span aria-hidden="true">↗</span></a></div>
+        <div class="lb-logo"><span id="lobbyTitle">09시까지 출근하세요</span><small id="lobbyWho">출근길 · 김부장이 기다려요</small><small id="lobbyPetTime" class="lb-pettime"></small><a href="https://ready-smash.vercel.app" target="_blank" rel="noopener noreferrer" class="lb-ext">"준비하시고, 스매시!" 플레이 <span aria-hidden="true">↗</span></a><button type="button" class="lb-ext lb-move" onclick="openMoveOut()">📦 이사하기 · 탁구 광장으로</button></div>
         <div class="lb-fade" id="lobbyFade"></div>
         <div class="lb-sheet open" id="lobbySheet">
             <button type="button" class="lb-handle" id="lobbyHandle" onclick="toggleLobbySheet()" aria-label="패널 접기/펼치기" aria-expanded="true"><span></span></button>
@@ -318,6 +318,21 @@
         </div>
     </div>
 
+    <!-- 📦 이사하기: 이 브라우저의 차·반려동물·기록을 '준비하시고, 스매시!' 탁구 계정으로 (js/move-out.js) -->
+    <div id="moveOutModal" class="hidden absolute inset-0 bg-black bg-opacity-80 flex items-center justify-center px-4" style="z-index:96" onclick="if(event.target===this)closeMoveOut()">
+        <div class="w-full max-w-sm bg-gray-900 border border-yellow-500 rounded-2xl p-5 text-center">
+            <p class="text-4xl mb-2">📦</p>
+            <h2 class="text-yellow-300 text-xl font-black mb-2">09시가 이사했어요!</h2>
+            <p class="text-sm text-gray-200 leading-relaxed mb-2">이제 <b class="text-yellow-300">"준비하시고, 스매시!"</b> 광장의 <b>🚗 주차장</b>에서 달려요.<br>이 기기의 차·반려동물·기록을 탁구 계정으로 옮길 수 있어요.</p>
+            <p id="moveOutList" class="text-sm text-gray-300 leading-relaxed mb-2"></p>
+            <p class="text-xs text-red-400 leading-relaxed mb-3">⚠️ 탁구 계정 하나에만 옮길 수 있어요 (한 번 옮기면 다른 계정으로는 다시 못 옮겨요).<br>크레딧은 옮기지 않아요 — 탁구 코인을 써요.</p>
+            <div class="flex gap-2">
+                <button onclick="closeMoveOut()" class="flex-1 py-3 rounded-xl bg-gray-700 text-white font-black text-base">닫기</button>
+                <button onclick="goMoveOut()" class="flex-1 py-3 rounded-xl bg-yellow-500 text-black font-black text-base">옮기러 가기</button>
+            </div>
+        </div>
+    </div>
+
     <!-- 업데이트 소식 (지난 패치노트 모음, js/patch-notes.js) -->
     <div id="newsModal" class="hidden absolute inset-0 z-[85] bg-black bg-opacity-80 flex items-center justify-center px-4" onclick="if(event.target===this)closeUpdates()">
         <div class="nw-box w-full max-w-sm bg-gray-900 border border-yellow-500 rounded-2xl" role="dialog" aria-label="업데이트 소식">
@@ -379,6 +394,7 @@
 <script src="js/ui-tap.js"></script>
 <script src="js/ui-transitions.js"></script>
 <script src="js/share.js"></script>
+<script src="js/move-out.js"></script>
 <script src="js/admin-explore.js"></script>
 <script src="js/debug-fps.js"></script>
 </body>
