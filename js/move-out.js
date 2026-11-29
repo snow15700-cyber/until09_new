@@ -26,7 +26,8 @@ function moveOutData() {
         if (b >= 60 || e >= 60 || (userData.fameDone || {})[k]) clears.push(k);
     });
     return {
-        v: 1, d: userData.deviceId, cr: Math.max(0, Math.floor(Number(userData.credits) || 0)),   // 크레딧: 탁구 쪽이 옛 서버 기록과 맞춰 반값으로
+        v: 1, d: userData.deviceId, n: userData.nickname || '', t: userData.tag || '',   // 09시 닉네임·태그: 탁구 광장 이사 창에 보여 주기만
+        cr: Math.max(0, Math.floor(Number(userData.credits) || 0)),   // 크레딧: 탁구 쪽이 옛 서버 기록과 맞춰 반값으로
         cars: (userData.ownedCars || []).slice(), pets: (userData.pets || []).slice(), pet: userData.pet || null,
         names: Object.assign({}, userData.petNames || {}), time: Object.assign({}, userData.petTime || {}),
         best, eb, clears,
